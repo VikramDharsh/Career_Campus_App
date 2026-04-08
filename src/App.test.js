@@ -1,8 +1,15 @@
 import { render, screen } from '@testing-library/react';
-import App from './App';
+import { MemoryRouter } from 'react-router-dom';
+import MainApp from './MainApp';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+test('renders career campus heading', () => {
+  render(
+    <MemoryRouter>
+      <MainApp />
+    </MemoryRouter>
+  );
+  const headingElement = screen.getByText(
+    /Empowering Your Career Journey with Extraordinary Results/i
+  );
+  expect(headingElement).toBeInTheDocument();
 });
